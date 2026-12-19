@@ -10,6 +10,7 @@ Company performance forecasting: a composite 0–100 score per company and per f
 | `src/financials_calculator.py` | Financials Agent stage 2 (v0.1) — point-in-time validation, fixed ratio definitions, peer-derived p10/p90 bands, v2 scoring |
 | `src/management_rubric_v2.py` | Management pillar — 5-factor rubric with horizon-dependent weights and test suite |
 | `docs/MODEL_STATE.md` | Overall architecture, pillar formulas, validation results |
+| `docs/financials_agent_spec.md` | Financials Agent v0.3 — 3-stage architecture, raw items, fixed ratio definitions, output contract, Apple 2021-Q1 real-data test |
 | `docs/geopolitical_pillar.md` | Geopolitical pillar — Tailwind/Threat per area, horizon weights, optional threat gate, 7-company stress test |
 
 Run the models with `python3 src/scoring_model_v2.py` and `python3 src/management_rubric_v2.py` (no dependencies).
