@@ -1,5 +1,8 @@
 # Output finale — Scheda azienda (sintesi + racconto) — DRAFT v0.1
 
+> **Cambio di disegno (2026-12-19):** il forecast è una fascia costruita da quattro giudizi separati con una sintesi di accordo/disaccordo; il composito con pesi è facoltativo (vedi `MODEL_STATE.md`). Dove il testo sotto parla di "composite" come output principale, vale questa nota.
+
+
 Decisioni di Simone (2026-10-09): forecast **relativo**; output sia sintetico sia in forma di racconto (cosa fa l'azienda, visione, persone chiave, punti di forza dei prodotti, con i dati dei pillar); perimetro: **aziende di prodotti, software B2C e software professionale essenziale per le aziende di prodotto**.
 
 ## 1. Principio
@@ -12,7 +15,7 @@ Il racconto **spiega** il forecast, non lo produce. Il forecast nasce solo dai 4
 | Elemento | Contenuto |
 |---|---|
 | Forecast relativo per orizzonte (3m, 6m, 1a, 3a, 5a) | eccesso di rendimento atteso rispetto al benchmark, con intervallo; in v1, finché la calibrazione non è validata, posizione relativa nell'universo di riferimento (percentile/quintile) e tasso di successo storico di quella fascia |
-| Punteggi | composite e 4 pillar per orizzonte |
+| Giudizi dei pillar | **quattro giudizi separati** (Financials, Management, Risk & Opportunity, Geopolitical) per orizzonte, ognuno con la sua spiegazione, più una sintesi su dove concordano e dove no. Il punteggio composito con pesi è una vista **facoltativa**, con pesi scelti dal lettore (cursore) |
 | Affidabilità | `coverage`, flag di dati mancanti, numero di aziende comparabili nel campione di calibrazione, avvertenza se l'azienda è molto nota (rischio leakage del backtest) |
 | Riferimenti | benchmark usato, data di analisi, versioni di rubriche e pesi |
 
@@ -30,7 +33,7 @@ Il racconto **spiega** il forecast, non lo produce. Il forecast nasce solo dai 4
 | Componente | Ruolo | Note |
 |---|---|---|
 | Profile Agent | ricerca descrittiva: attività, prodotti, visione, persone, punti di forza | nessun punteggio; solo modalità live; le persone chiave si riusano dal Management Agent |
-| Strato di calibrazione | traduce composite per orizzonte in forecast relativo con intervallo | va costruito dopo aver verificato che il punteggio ordini le aziende (correlazione di rango, quintile migliore vs peggiore) |
+| Strato di calibrazione | traduce il punteggio di ciascun pillar (e, se richiesto, del composito) in una fascia di forecast relativo | va costruito dopo aver verificato che **ciascun pillar da solo** ordini le aziende (correlazione di rango, quintile migliore vs peggiore) |
 | Report Agent | compone la scheda dai risultati strutturati e dal profilo | vincolato dalle regole della sezione 4 |
 
 ## 4. Regole contro la distorsione narrativa

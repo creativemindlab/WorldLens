@@ -212,6 +212,16 @@ Full detail and rationale per company: `geopolitical_pillar.md`
 - New components implied: Profile Agent, forecast calibration layer, Report Agent.
 - **Scope (revised 2026-10-09):** (A) tangible-goods companies, (B) B2C software, (C) professional B2B software essential to product companies (CAD, simulation, PLM, EDA). Out: finance, horizontal enterprise software, cloud, IT services, telecom, ad-funded platforms, content streaming. JPMorgan out; Bending Spoons in (class B, live only: listed July 2026, no backtest history). **Financials v2 has never been validated on software** (negative equity, deferred revenue, SBC, acquisition-driven growth): stress test on 2-3 software companies required before including them in the sample.
 
+## Design change (Simone, 2026-12-19): four separate judgments instead of one weighted score
+
+- The four pillars are treated as **independent judgments**: each agent works on its own and does not see the others. Independent as method; in practice the results are correlated (good management tends to go with good financials), so this is not a statistical independence claim.
+- **Final output = four separate judgments**, each with its own explanation, plus a synthesis saying where they agree and where they disagree. The forecast is a **band/range**, not a single number.
+- The **composite score with weights stays as an optional view**, with weights chosen by the reader (slider). Estimated fixed weights are no longer a required output.
+- The **constrained OLS weight calibration is now optional**; the large sample is no longer a blocking prerequisite. This supersedes the earlier plan that treated a calibrated composite as the main deliverable (see the calibration items below, which become optional).
+- **New primary validation question:** does each pillar, taken alone, rank companies well? Measured four times, once per pillar (rank correlation with later relative return, best vs worst quintile). A small pilot (~30 companies, annual T0, ~150 cases) gives a first indication, **not statistical proof**: a weak signal (rank correlation around 0.05) needs thousands of independent observations to be confirmed.
+- The company narrative is built on the four judgments and their agreement/disagreement.
+- **Still open:** how each pillar's score is turned into a relative-return band (calibration layer per pillar), and the synthesis rule for agreement/disagreement.
+
 ## Next session — pick up here
 
 1. **Data-collection agent architecture — CONFIRMED (2026-08-12).** Five components, to be designed/built in upcoming sessions:
