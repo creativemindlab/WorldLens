@@ -1,0 +1,151 @@
+case_id,company,ticker,exchange,currency,benchmark,sector,scope_class,fame_group,outcome_group,t0,t_end,valid,return_12m,benchmark_12m,relative_12m,financials_score,management_score,risk_opportunity_score,geopolitical_score,status
+AAPL_2017,Apple,AAPL,NASDAQ,USD,S&P 500,electronics,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+AAPL_2018,Apple,AAPL,NASDAQ,USD,S&P 500,electronics,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+AAPL_2019,Apple,AAPL,NASDAQ,USD,S&P 500,electronics,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+AAPL_2020,Apple,AAPL,NASDAQ,USD,S&P 500,electronics,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+AAPL_2021,Apple,AAPL,NASDAQ,USD,S&P 500,electronics,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+KO_2017,Coca-Cola,KO,NYSE,USD,S&P 500,beverages,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+KO_2018,Coca-Cola,KO,NYSE,USD,S&P 500,beverages,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+KO_2019,Coca-Cola,KO,NYSE,USD,S&P 500,beverages,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+KO_2020,Coca-Cola,KO,NYSE,USD,S&P 500,beverages,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+KO_2021,Coca-Cola,KO,NYSE,USD,S&P 500,beverages,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+BA_2017,Boeing,BA,NYSE,USD,S&P 500,aerospace,A,famous,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+BA_2018,Boeing,BA,NYSE,USD,S&P 500,aerospace,A,famous,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+BA_2019,Boeing,BA,NYSE,USD,S&P 500,aerospace,A,famous,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+BA_2020,Boeing,BA,NYSE,USD,S&P 500,aerospace,A,famous,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+BA_2021,Boeing,BA,NYSE,USD,S&P 500,aerospace,A,famous,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+TSLA_2017,Tesla,TSLA,NASDAQ,USD,S&P 500,auto,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+TSLA_2018,Tesla,TSLA,NASDAQ,USD,S&P 500,auto,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+TSLA_2019,Tesla,TSLA,NASDAQ,USD,S&P 500,auto,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+TSLA_2020,Tesla,TSLA,NASDAQ,USD,S&P 500,auto,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+TSLA_2021,Tesla,TSLA,NASDAQ,USD,S&P 500,auto,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+INTC_2017,Intel,INTC,NASDAQ,USD,S&P 500,semiconductors,A,famous,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+INTC_2018,Intel,INTC,NASDAQ,USD,S&P 500,semiconductors,A,famous,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+INTC_2019,Intel,INTC,NASDAQ,USD,S&P 500,semiconductors,A,famous,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+INTC_2020,Intel,INTC,NASDAQ,USD,S&P 500,semiconductors,A,famous,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+INTC_2021,Intel,INTC,NASDAQ,USD,S&P 500,semiconductors,A,famous,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+NVDA_2017,Nvidia,NVDA,NASDAQ,USD,S&P 500,semiconductors,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+NVDA_2018,Nvidia,NVDA,NASDAQ,USD,S&P 500,semiconductors,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+NVDA_2019,Nvidia,NVDA,NASDAQ,USD,S&P 500,semiconductors,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+NVDA_2020,Nvidia,NVDA,NASDAQ,USD,S&P 500,semiconductors,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+NVDA_2021,Nvidia,NVDA,NASDAQ,USD,S&P 500,semiconductors,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+GE_2017,General Electric,GE,NYSE,USD,S&P 500,industrial,A,famous,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+GE_2018,General Electric,GE,NYSE,USD,S&P 500,industrial,A,famous,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+GE_2019,General Electric,GE,NYSE,USD,S&P 500,industrial,A,famous,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+GE_2020,General Electric,GE,NYSE,USD,S&P 500,industrial,A,famous,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+GE_2021,General Electric,GE,NYSE,USD,S&P 500,industrial,A,famous,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+PFE_2017,Pfizer,PFE,NYSE,USD,S&P 500,pharma,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+PFE_2018,Pfizer,PFE,NYSE,USD,S&P 500,pharma,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+PFE_2019,Pfizer,PFE,NYSE,USD,S&P 500,pharma,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+PFE_2020,Pfizer,PFE,NYSE,USD,S&P 500,pharma,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+PFE_2021,Pfizer,PFE,NYSE,USD,S&P 500,pharma,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+NESN_2017,Nestle,NESN,SIX,CHF,SMI,food,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+NESN_2018,Nestle,NESN,SIX,CHF,SMI,food,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+NESN_2019,Nestle,NESN,SIX,CHF,SMI,food,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+NESN_2020,Nestle,NESN,SIX,CHF,SMI,food,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+NESN_2021,Nestle,NESN,SIX,CHF,SMI,food,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+NOVO-B_2017,Novo Nordisk,NOVO-B,Nasdaq Copenhagen,DKK,OMX Copenhagen,pharma,A,famous,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+NOVO-B_2018,Novo Nordisk,NOVO-B,Nasdaq Copenhagen,DKK,OMX Copenhagen,pharma,A,famous,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+NOVO-B_2019,Novo Nordisk,NOVO-B,Nasdaq Copenhagen,DKK,OMX Copenhagen,pharma,A,famous,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+NOVO-B_2020,Novo Nordisk,NOVO-B,Nasdaq Copenhagen,DKK,OMX Copenhagen,pharma,A,famous,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+NOVO-B_2021,Novo Nordisk,NOVO-B,Nasdaq Copenhagen,DKK,OMX Copenhagen,pharma,A,famous,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+ADSK_2017,Autodesk,ADSK,NASDAQ,USD,S&P 500,CAD software,C,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+ADSK_2018,Autodesk,ADSK,NASDAQ,USD,S&P 500,CAD software,C,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+ADSK_2019,Autodesk,ADSK,NASDAQ,USD,S&P 500,CAD software,C,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+ADSK_2020,Autodesk,ADSK,NASDAQ,USD,S&P 500,CAD software,C,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+ADSK_2021,Autodesk,ADSK,NASDAQ,USD,S&P 500,CAD software,C,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+DSY_2017,Dassault Systemes,DSY,Euronext Paris,EUR,CAC All-Tradable,CAD/simulation software,C,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+DSY_2018,Dassault Systemes,DSY,Euronext Paris,EUR,CAC All-Tradable,CAD/simulation software,C,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+DSY_2019,Dassault Systemes,DSY,Euronext Paris,EUR,CAC All-Tradable,CAD/simulation software,C,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+DSY_2020,Dassault Systemes,DSY,Euronext Paris,EUR,CAC All-Tradable,CAD/simulation software,C,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+DSY_2021,Dassault Systemes,DSY,Euronext Paris,EUR,CAC All-Tradable,CAD/simulation software,C,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+ASML_2017,ASML,ASML,Euronext Amsterdam,EUR,AEX,semiconductor equipment,A,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+ASML_2018,ASML,ASML,Euronext Amsterdam,EUR,AEX,semiconductor equipment,A,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+ASML_2019,ASML,ASML,Euronext Amsterdam,EUR,AEX,semiconductor equipment,A,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+ASML_2020,ASML,ASML,Euronext Amsterdam,EUR,AEX,semiconductor equipment,A,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+ASML_2021,ASML,ASML,Euronext Amsterdam,EUR,AEX,semiconductor equipment,A,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+RACE_2017,Ferrari,RACE,Borsa Italiana,EUR,FTSE MIB,auto,A,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+RACE_2018,Ferrari,RACE,Borsa Italiana,EUR,FTSE MIB,auto,A,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+RACE_2019,Ferrari,RACE,Borsa Italiana,EUR,FTSE MIB,auto,A,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+RACE_2020,Ferrari,RACE,Borsa Italiana,EUR,FTSE MIB,auto,A,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+RACE_2021,Ferrari,RACE,Borsa Italiana,EUR,FTSE MIB,auto,A,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+MONC_2017,Moncler,MONC,Borsa Italiana,EUR,FTSE MIB,luxury apparel,A,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+MONC_2018,Moncler,MONC,Borsa Italiana,EUR,FTSE MIB,luxury apparel,A,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+MONC_2019,Moncler,MONC,Borsa Italiana,EUR,FTSE MIB,luxury apparel,A,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+MONC_2020,Moncler,MONC,Borsa Italiana,EUR,FTSE MIB,luxury apparel,A,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+MONC_2021,Moncler,MONC,Borsa Italiana,EUR,FTSE MIB,luxury apparel,A,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+PHIA_2017,Philips,PHIA,Euronext Amsterdam,EUR,AEX,medtech/electronics,A,medium,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+PHIA_2018,Philips,PHIA,Euronext Amsterdam,EUR,AEX,medtech/electronics,A,medium,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+PHIA_2019,Philips,PHIA,Euronext Amsterdam,EUR,AEX,medtech/electronics,A,medium,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+PHIA_2020,Philips,PHIA,Euronext Amsterdam,EUR,AEX,medtech/electronics,A,medium,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+PHIA_2021,Philips,PHIA,Euronext Amsterdam,EUR,AEX,medtech/electronics,A,medium,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+SIE_2017,Siemens,SIE,Xetra,EUR,DAX,industrial,A,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+SIE_2018,Siemens,SIE,Xetra,EUR,DAX,industrial,A,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+SIE_2019,Siemens,SIE,Xetra,EUR,DAX,industrial,A,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+SIE_2020,Siemens,SIE,Xetra,EUR,DAX,industrial,A,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+SIE_2021,Siemens,SIE,Xetra,EUR,DAX,industrial,A,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+CDNS_2017,Cadence,CDNS,NASDAQ,USD,S&P 500,EDA software,C,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+CDNS_2018,Cadence,CDNS,NASDAQ,USD,S&P 500,EDA software,C,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+CDNS_2019,Cadence,CDNS,NASDAQ,USD,S&P 500,EDA software,C,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+CDNS_2020,Cadence,CDNS,NASDAQ,USD,S&P 500,EDA software,C,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+CDNS_2021,Cadence,CDNS,NASDAQ,USD,S&P 500,EDA software,C,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+GPRO_2017,GoPro,GPRO,NASDAQ,USD,S&P 500,electronics,A,medium,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+GPRO_2018,GoPro,GPRO,NASDAQ,USD,S&P 500,electronics,A,medium,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+GPRO_2019,GoPro,GPRO,NASDAQ,USD,S&P 500,electronics,A,medium,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+GPRO_2020,GoPro,GPRO,NASDAQ,USD,S&P 500,electronics,A,medium,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+GPRO_2021,GoPro,GPRO,NASDAQ,USD,S&P 500,electronics,A,medium,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+STM_2017,STMicroelectronics,STM,Borsa Italiana,EUR,FTSE MIB,semiconductors,A,medium,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+STM_2018,STMicroelectronics,STM,Borsa Italiana,EUR,FTSE MIB,semiconductors,A,medium,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+STM_2019,STMicroelectronics,STM,Borsa Italiana,EUR,FTSE MIB,semiconductors,A,medium,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+STM_2020,STMicroelectronics,STM,Borsa Italiana,EUR,FTSE MIB,semiconductors,A,medium,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+STM_2021,STMicroelectronics,STM,Borsa Italiana,EUR,FTSE MIB,semiconductors,A,medium,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+DAL_2017,Datalogic,DAL,Borsa Italiana,EUR,FTSE Italia All-Share,electronics,A,little,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+DAL_2018,Datalogic,DAL,Borsa Italiana,EUR,FTSE Italia All-Share,electronics,A,little,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+DAL_2019,Datalogic,DAL,Borsa Italiana,EUR,FTSE Italia All-Share,electronics,A,little,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+DAL_2020,Datalogic,DAL,Borsa Italiana,EUR,FTSE Italia All-Share,electronics,A,little,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+DAL_2021,Datalogic,DAL,Borsa Italiana,EUR,FTSE Italia All-Share,electronics,A,little,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+TGYM_2017,Technogym,TGYM,Borsa Italiana,EUR,FTSE Italia All-Share,fitness equipment,A,little,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+TGYM_2018,Technogym,TGYM,Borsa Italiana,EUR,FTSE Italia All-Share,fitness equipment,A,little,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+TGYM_2019,Technogym,TGYM,Borsa Italiana,EUR,FTSE Italia All-Share,fitness equipment,A,little,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+TGYM_2020,Technogym,TGYM,Borsa Italiana,EUR,FTSE Italia All-Share,fitness equipment,A,little,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+TGYM_2021,Technogym,TGYM,Borsa Italiana,EUR,FTSE Italia All-Share,fitness equipment,A,little,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+BSS_2017,Biesse,BSS,Borsa Italiana,EUR,FTSE Italia All-Share,machinery,A,little,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+BSS_2018,Biesse,BSS,Borsa Italiana,EUR,FTSE Italia All-Share,machinery,A,little,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+BSS_2019,Biesse,BSS,Borsa Italiana,EUR,FTSE Italia All-Share,machinery,A,little,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+BSS_2020,Biesse,BSS,Borsa Italiana,EUR,FTSE Italia All-Share,machinery,A,little,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+BSS_2021,Biesse,BSS,Borsa Italiana,EUR,FTSE Italia All-Share,machinery,A,little,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+SFL_2017,Safilo,SFL,Borsa Italiana,EUR,FTSE Italia All-Share,eyewear,A,little,trouble,2017-03-31,2018-03-31,yes,,,,,,,,pending
+SFL_2018,Safilo,SFL,Borsa Italiana,EUR,FTSE Italia All-Share,eyewear,A,little,trouble,2018-03-31,2019-03-31,yes,,,,,,,,pending
+SFL_2019,Safilo,SFL,Borsa Italiana,EUR,FTSE Italia All-Share,eyewear,A,little,trouble,2019-03-31,2020-03-31,yes,,,,,,,,pending
+SFL_2020,Safilo,SFL,Borsa Italiana,EUR,FTSE Italia All-Share,eyewear,A,little,trouble,2020-03-31,2021-03-31,yes,,,,,,,,pending
+SFL_2021,Safilo,SFL,Borsa Italiana,EUR,FTSE Italia All-Share,eyewear,A,little,trouble,2021-03-31,2022-03-31,yes,,,,,,,,pending
+DLG_2017,De'Longhi,DLG,Borsa Italiana,EUR,FTSE Italia All-Share,appliances,A,little,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+DLG_2018,De'Longhi,DLG,Borsa Italiana,EUR,FTSE Italia All-Share,appliances,A,little,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+DLG_2019,De'Longhi,DLG,Borsa Italiana,EUR,FTSE Italia All-Share,appliances,A,little,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+DLG_2020,De'Longhi,DLG,Borsa Italiana,EUR,FTSE Italia All-Share,appliances,A,little,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+DLG_2021,De'Longhi,DLG,Borsa Italiana,EUR,FTSE Italia All-Share,appliances,A,little,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+IMA_2017,IMA Industria Macchine Automatiche,IMA,Borsa Italiana,EUR,FTSE Italia All-Share,packaging machinery,A,little,delisted,2017-03-31,2018-03-31,yes,,,,,,,,pending
+IMA_2018,IMA Industria Macchine Automatiche,IMA,Borsa Italiana,EUR,FTSE Italia All-Share,packaging machinery,A,little,delisted,2018-03-31,2019-03-31,yes,,,,,,,,pending
+IMA_2019,IMA Industria Macchine Automatiche,IMA,Borsa Italiana,EUR,FTSE Italia All-Share,packaging machinery,A,little,delisted,2019-03-31,2020-03-31,yes,,,,,,,,pending
+IMA_2020,IMA Industria Macchine Automatiche,IMA,Borsa Italiana,EUR,FTSE Italia All-Share,packaging machinery,A,little,delisted,2020-03-31,2021-03-31,check: take-private completed around the end of the 12m window,,,,,,,,pending
+IMA_2021,IMA Industria Macchine Automatiche,IMA,Borsa Italiana,EUR,FTSE Italia All-Share,packaging machinery,A,little,delisted,2021-03-31,2022-03-31,no: delisted before T0 (to verify),,,,,,,,pending
+ELN_2017,El.En.,ELN,Borsa Italiana,EUR,FTSE Italia All-Share,lasers,A,little,normal,2017-03-31,2018-03-31,yes,,,,,,,,pending
+ELN_2018,El.En.,ELN,Borsa Italiana,EUR,FTSE Italia All-Share,lasers,A,little,normal,2018-03-31,2019-03-31,yes,,,,,,,,pending
+ELN_2019,El.En.,ELN,Borsa Italiana,EUR,FTSE Italia All-Share,lasers,A,little,normal,2019-03-31,2020-03-31,yes,,,,,,,,pending
+ELN_2020,El.En.,ELN,Borsa Italiana,EUR,FTSE Italia All-Share,lasers,A,little,normal,2020-03-31,2021-03-31,yes,,,,,,,,pending
+ELN_2021,El.En.,ELN,Borsa Italiana,EUR,FTSE Italia All-Share,lasers,A,little,normal,2021-03-31,2022-03-31,yes,,,,,,,,pending
+TUP_2017,Tupperware,TUP,NYSE,USD,S&P 500,housewares,A,little,delisted,2017-03-31,2018-03-31,yes,,,,,,,,pending
+TUP_2018,Tupperware,TUP,NYSE,USD,S&P 500,housewares,A,little,delisted,2018-03-31,2019-03-31,yes,,,,,,,,pending
+TUP_2019,Tupperware,TUP,NYSE,USD,S&P 500,housewares,A,little,delisted,2019-03-31,2020-03-31,yes,,,,,,,,pending
+TUP_2020,Tupperware,TUP,NYSE,USD,S&P 500,housewares,A,little,delisted,2020-03-31,2021-03-31,yes,,,,,,,,pending
+TUP_2021,Tupperware,TUP,NYSE,USD,S&P 500,housewares,A,little,delisted,2021-03-31,2022-03-31,yes,,,,,,,,pending
+REV_2017,Revlon,REV,NYSE,USD,S&P 500,cosmetics,A,little,delisted,2017-03-31,2018-03-31,yes,,,,,,,,pending
+REV_2018,Revlon,REV,NYSE,USD,S&P 500,cosmetics,A,little,delisted,2018-03-31,2019-03-31,yes,,,,,,,,pending
+REV_2019,Revlon,REV,NYSE,USD,S&P 500,cosmetics,A,little,delisted,2019-03-31,2020-03-31,yes,,,,,,,,pending
+REV_2020,Revlon,REV,NYSE,USD,S&P 500,cosmetics,A,little,delisted,2020-03-31,2021-03-31,yes,,,,,,,,pending
+REV_2021,Revlon,REV,NYSE,USD,S&P 500,cosmetics,A,little,delisted,2021-03-31,2022-03-31,yes,,,,,,,,pending
+NLS_2017,Nautilus (BowFlex),NLS,NYSE,USD,S&P 500,fitness equipment,A,little,delisted,2017-03-31,2018-03-31,yes,,,,,,,,pending
+NLS_2018,Nautilus (BowFlex),NLS,NYSE,USD,S&P 500,fitness equipment,A,little,delisted,2018-03-31,2019-03-31,yes,,,,,,,,pending
+NLS_2019,Nautilus (BowFlex),NLS,NYSE,USD,S&P 500,fitness equipment,A,little,delisted,2019-03-31,2020-03-31,yes,,,,,,,,pending
+NLS_2020,Nautilus (BowFlex),NLS,NYSE,USD,S&P 500,fitness equipment,A,little,delisted,2020-03-31,2021-03-31,yes,,,,,,,,pending
+NLS_2021,Nautilus (BowFlex),NLS,NYSE,USD,S&P 500,fitness equipment,A,little,delisted,2021-03-31,2022-03-31,yes,,,,,,,,pending

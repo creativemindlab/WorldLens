@@ -36,3 +36,8 @@ If you wish to use, modify, or integrate this software into a **proprietary, clo
 
 ---
 *Note: By contributing to this repository, you agree that your contributions will be licensed under both the GNU AGPLv3 and our Commercial License terms.*
+
+
+## Prova pilota
+- `pilot/pilot_protocol.md` — protocollo della prova pilota (v0.1)
+- `pilot/pilot_cases.csv` — 150 casi (30 aziende x 5 date T0), valutazioni e rendimenti ancora da compilare
