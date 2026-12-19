@@ -1,7 +1,7 @@
 # Company performance forecasting model — session state
 
-**Last updated:** 2026-08-05
-**Status:** Financials and Management pillars built and stress-tested. Risk & Opportunity and Geopolitical pillars not yet started.
+**Last updated:** 2026-10-09
+**Status:** All four pillars (Financials, Management, Risk & Opportunity, Geopolitical) built, stress-tested, and validated. Top-level weight calibration methodology decided (constrained OLS regression on realized TSR, per horizon). Data-collection agent architecture confirmed (4 specialized pillar agents + shared intake agent + orchestrator + TSR module + weight-optimization module). Next: design each component's internals.
 
 ## Overall architecture
 
@@ -13,8 +13,8 @@ where w_fin + w_mgmt + w_risk + w_geo = 1   (user-adjustable in the eventual app
 T ∈ {3_month, 6_month, 1_year, 3_year, 5yr_plus}
 ```
 
-- P_risk (Risk & Opportunity Balance) — **not yet designed**
-- P_geo (Geopolitical Score) — **not yet designed**
+- P_risk (Risk & Opportunity Balance) — **VALIDATED**, see `risk_opportunity_pillar.md`
+- P_geo (Geopolitical Score) — **VALIDATED**, see `geopolitical_pillar.md`
 
 Data source model (agreed direction, not yet implemented): the eventual app will use an AI research step (Claude + live web search) to populate every sub-metric for a company, always returning value/score + rationale + source, with every field remaining manually editable by the user afterward.
 
@@ -126,15 +126,125 @@ Seven distinct, explainable score trajectories validate that the horizon-reweigh
 
 ---
 
+---
+
+## Pillar 3 — Risk & Opportunity Balance (VALIDATED)
+
+Two independent scores (Risk Score, Opportunity Score), each built from 5 factors rated 1-5, converted to 0-100 indices, combined via horizon-dependent weighted formula. Short-term (3-6mo) is risk-dominant; medium-to-long term (1-5yr+) opportunity weight grows progressively.
+
+Optional risk gate (`enable_risk_gate`, default off): caps score at 45 when any single risk factor = 5 (severe), caps at 65 when max risk factor = 4 (elevated), no cap when all factors ≤3.
+
+Validated via stress test on 7 companies. TSMC was the key evidence case: geopolitical concentration risk was diluted by moderate averages elsewhere, letting AI chip demand opportunity dominate misleadingly — this is what motivated building the gate mechanism.
+
+Full detail: `risk_opportunity_pillar.md`
+
+---
+
+## Pillar 4 — Geopolitical Score (VALIDATED)
+
+### Structure
+Dual score — **Tailwind** (public investment/bloc alignment) vs. **Threat** (conflict/sanctions/instability) — computed per macro geographic area and aggregated by real company exposure.
+
+### Macro areas (8, standardized)
+North America, Europe (EU+UK), **Russia** (standalone, always tracked separately — never folded into Europe/RoW, even when disclosure aggregates it, to avoid diluting a concentrated risk signal), China, Asia-Pacific ex-China, Middle East, Latin America, Africa/RoW.
+
+### Exposure basis — codified rule (confirmed by Simone, 2026-08-12)
+```
+IF a single critical asset/input (plant, foundry, mine, sole supplier) is concentrated
+>50% in one geographic area, AND that asset isn't quickly relocatable/substitutable
+    → use PRODUCTION/STRATEGIC DEPENDENCY as the exposure basis
+ELSE
+    → use REVENUE MIX by area as the exposure basis
+```
+Applied: TSMC and Axelera AI (semiconductor production concentration) use production basis; the other 5 tested companies use revenue basis.
+
+### Formula
+```
+TailwindIndex = Σ(area_weight × Tailwind_area) × 20
+ThreatIndex   = Σ(area_weight × Threat_area) × 20
+Geo_Score(h)  = w_threat(h) × (100 − ThreatIndex) + w_tailwind(h) × TailwindIndex
+```
+
+### Horizon weights
+| Horizon | w_threat | w_tailwind |
+|---|---|---|
+| 3mo | 0.75 | 0.25 |
+| 6mo | 0.65 | 0.35 |
+| 1yr | 0.60 | 0.40 |
+| 3yr | 0.45 | 0.55 |
+| 5yr+ | 0.30 | 0.70 |
+
+### Optional threat gate — `enable_threat_gate` (default off, thresholds confirmed as-is)
+Fires when an area with weight ≥20% has: Threat=5 → cap 40; Threat=4 → cap 60 (single critical-asset exposure) or 65 (diffuse market exposure); otherwise no cap.
+
+### Test results (7 companies, gate active)
+| Company | Exposure basis | Geo@1yr | Geo@5yr+ |
+|---|---|---|---|
+| TSMC | Production | 30.9 | 40.0 (capped) |
+| Axelera AI | Production/dependency | 57.0 | 60.0 (capped) |
+| Novo Nordisk | Revenue | 32.4 | 35.7 |
+| Datalogic | Revenue | 46.0 | 47.8 |
+| Misitano & Stracuzzi | Revenue | 46.8 | 42.3 |
+| Technogym | Revenue | 53.4 | 52.6 |
+| Bending Spoons | Revenue | 66.0 | 67.3 |
+
+Full detail and rationale per company: `geopolitical_pillar.md`
+
+---
+
+## Project objective and coherence check (2026-10-09)
+
+**Objective (Simone):** a system that provides forecasts on any company, learns from historical data of known companies, and updates itself over time.
+
+**Coherence of the current design with that objective — gaps found (open, no decision taken yet):**
+1. **Output is a score, not a forecast.** The formal output defined so far is a composite score 0-100 per horizon. No component maps score -> forecast (expected relative return + uncertainty). Needs a calibration layer, only after showing the score ranks companies correctly (rank correlation, best vs worst quintile).
+2. **"Learning" covers only the 4 top-level weights.** Sub-weights per horizon (Management, Risk & Opportunity, Geopolitical) and the rubrics are hand-set. Learning more with limited data risks overfitting; hand-set values could be kept as priors.
+3. **"Updates over time" is not designed.** The feedback module is specified as a one-off regression. Missing: forecast log (inputs, rubric versions, brief), outcome matching when horizons mature, refit cadence and window, weight versioning, drift/calibration monitoring.
+4. **Live forecasts are the clean dataset.** Backtest data are exposed to LLM hindsight leakage; forecasts logged live are true out-of-sample. Short horizons mature fast, 5-year ones will rely on backtest data for years.
+5. **"Any company" is aspirational.** Unlisted companies can be scored but not validated; insurers/REITs/asset managers excluded in v1; small caps with sparse data; bands need >=5 peers. Each forecast needs an explicit coverage/confidence flag.
+6. **Target scale:** TSR is a percentage, scores are 0-100; the target should be standardized (rank or excess return vs benchmark) before regression.
+
+**Decisions (Simone, 2026-10-09), resolving gaps 1 and 6 and fixing scope:**
+- Forecast is **relative** (excess return vs a benchmark, with interval), not absolute.
+- Final output has two parts: a synthetic relative forecast and a **storytelling** section (what the company does, vision, key people, product strengths, using pillar data). See `output_report_spec.md` (draft v0.1): narrative explains the forecast but cannot change it; live mode only; anti-bias rules.
+- New components implied: Profile Agent, forecast calibration layer, Report Agent.
+- **Scope (revised 2026-10-09):** (A) tangible-goods companies, (B) B2C software, (C) professional B2B software essential to product companies (CAD, simulation, PLM, EDA). Out: finance, horizontal enterprise software, cloud, IT services, telecom, ad-funded platforms, content streaming. JPMorgan out; Bending Spoons in (class B, live only: listed July 2026, no backtest history). **Financials v2 has never been validated on software** (negative equity, deferred revenue, SBC, acquisition-driven growth): stress test on 2-3 software companies required before including them in the sample.
+
 ## Next session — pick up here
 
-1. Design and stress-test **Risk & Opportunity Balance** pillar (net score, opportunity minus risk, or ratio-based — TBD).
-2. Design and stress-test **Geopolitical Score** pillar (likely referencing GPR Index / World Bank governance indicators + revenue-by-region exposure).
-3. Decide top-level pillar weights (w_fin, w_mgmt, w_risk, w_geo) — confirmed direction: adjustable in-app, possibly also horizon-dependent like the management sub-weights.
-4. Only after all 4 pillars are validated → move to building the actual application (company list management, AI research automation with sourced rationale, weight sliders, "discover companies" AI feature, persistent storage).
+1. **Data-collection agent architecture — CONFIRMED (2026-08-12).** Five components, to be designed/built in upcoming sessions:
 
-## Files in this session
+   a. **4 pillar data-collection agents** (specialized, not one generic agent) — Financials Agent, Management Agent, Risk & Opportunity Agent, Geopolitical Agent. Rationale: source types and rigor requirements differ sharply per pillar (Financials = structured historical filings, low hindsight-bias risk; Management/Risk/Geopolitical = qualitative narrative research, high hindsight-bias risk) — specialized prompts calibrate point-in-time rigor per domain instead of one generic prompt being weak everywhere.
+
+   b. **Shared intake/spec agent** — takes the input prompt (company + T0 date + horizons needed), asks clarifying questions, and dispatches structured requests to the 4 pillar agents. Also carries the shared point-in-time discipline (the "reason as if situated at T0, no hindsight" rule) so all 4 pillar agents apply it consistently rather than each interpreting it independently.
+
+   c. **Orchestrator agent** — coordinates execution across the 4 pillar agents (+ the TSR module below), aligns their outputs per company × T0 × horizon into unified rows ready for regression.
+
+   d. **Realized-returns (TSR) module** — separate from the 4 pillar agents, since it's pure historical market data (price + dividends), not AI research. Feeds the regression's target variable. Simplest piece to automate; must also help address survivorship bias (include delisted/underperforming companies, not just current winners).
+
+   e. **Weight-optimization / feedback ("retroazione") module** — takes the assembled dataset (4 pillar scores + realized TSR per company/T0/horizon) and runs the constrained OLS regression (w≥0, Σw=1) per horizon to compute the calibrated top-level weights. This closes the loop from raw data collection back into the weight calibration step defined earlier.
+
+   **Intake agent — design closed (2026-10-09), see `intake_agent_spec.md` v0.2:** emits a structured brief (company, T0, horizons, sector band + peers at T0, pinned rubric versions, leakage/sparsity flags) with an 8-rule point-in-time discipline shared by all pillar agents (publication date not period date, as-originally-reported data, null instead of hindsight estimates). Decisions: T0 at quarter-ends; "5yr+" fixed at exactly 5 years; TSR in local currency; sealed post-T0 blocklist deferred past v1; overlapping return windows handled in the regression module. Date validator + hindsight-language scan sit with the orchestrator.
+
+   **Financials agent — design closed (2026-10-09), see `financials_agent_spec.md` v0.2:** 3 stages (LLM extractor of raw line items with source + publication date; deterministic calculator `financials_calculator.py` with fixed ratio definitions and unchanged v2 scoring; LLM rationale constrained to the data). Decisions: TTM with fiscal-year fallback; sector bands = p10/p90 of >=5 peers at T0 (null otherwise); insurers/REITs/asset managers excluded from first sample; min 3 sub-scores. Calculator passes 9 acceptance tests (reproduces v2: Apple 73.2, KO 61.3, JPM 75.8). Known caveat: v2 validation used vendor-quoted ratios, so re-baseline from raw filings is pending; stage 1 (extractor) untested on real data.
+
+   **Financials agent — first real-data test (2026-10-09):** Apple at T0 = 2021-03-31, from 10-K FY2020 + 10-Q Q1 FY2021 + 10-Q Q1 FY2020 (all filed <= T0). Score 72.3 vs 73.2 with vendor ratios (v2): small shift. Findings: "cash" in ROIC must be cash & equivalents only (including marketable securities makes invested capital negative -> ROIC undefined, score 74.8); flag `roe_saturated_no_roic` added; opening-balance items exempt from staleness check; extraction needs 4 documents; data at quarter-end T0 are ~3 months old. Test was manual (not an automated extractor) and on an easy case. Pending Simone's confirmation: cash definition.
+
+   **Not yet decided:** internal design of the other components (prompts, question sets for the intake agent, exact orchestration logic), and sample scope (deferred, per earlier decision). These are the next design tasks.
+
+2. Once historical data is available: run the 5 constrained OLS regressions, inspect coefficient stability and whether any pillar gets floored to w=0 in any horizon (informative, not necessarily an error).
+3. Composite-score stress test across the full company set with calibrated weights — sanity-check Composite(T) behaves sensibly across horizons for companies already profiled.
+4. Only after weight calibration is validated → move to building the actual application (company list management, AI research automation with sourced rationale, weight sliders, "discover companies" AI feature, persistent storage).
+
+## Files (cumulative across sessions)
 - `scoring_model_v1.py` — naive fixed-threshold financials model (superseded, kept for reference)
 - `scoring_model_v2.py` — sector-aware financials model with ROIC cross-check (current version)
 - `management_rubric_v1.py` — initial 5-factor management rubric (superseded)
 - `management_rubric_v2.py` — management rubric + horizon-based weights + full 8-company test suite (current version)
+- `risk_opportunity_pillar.md` — Risk & Opportunity Balance pillar, full design + 7-company stress test
+- `financials_agent_spec.md` — Financials Agent spec v0.2 (3 stages, ratio definitions, output contract)
+- `financials_calculator.py` + `test_financials_calculator.py` — deterministic calculator stage and 11 acceptance tests
+- `run_apple_2021q1.py` + `apple_2021-03-31_financials.json` — first real-data run (Apple, T0 2021-03-31)
+- `output_report_spec.md` — final output spec v0.1 (synthesis + storytelling, new components, anti-bias rules, product-company scope)
+- `intake_agent_spec.md` — intake agent spec v0.2 (brief schema, clarifying questions, point-in-time rules, feasibility checks)
+- `geopolitical_pillar.md` — Geopolitical Score pillar, full design + 7-company stress test (updated 2026-08-12: exposure-basis criterion codified, Russia added as standalone area, gate thresholds confirmed)

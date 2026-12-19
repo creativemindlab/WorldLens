@@ -1,0 +1,22 @@
+{
+ "sector": "mega_cap_tech",
+ "t0": "2021-03-31",
+ "ratios": {
+  "growth": 9.88,
+  "margin": 21.73,
+  "roe": 82.09,
+  "roic": 42.29,
+  "coverage": 27.24,
+  "current_ratio": 1.16
+ },
+ "subscores": {
+  "revenue_growth": 59.5,
+  "net_margin": 66.9,
+  "roe": 87.3,
+  "debt_serviceability": 100.0,
+  "liquidity": 47.7
+ },
+ "score": 72.3,
+ "coverage": 1.0,
+ "flags": []
+}

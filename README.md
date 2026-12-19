@@ -8,12 +8,15 @@ Company performance forecasting: a composite 0–100 score per company and per f
 |---|---|
 | `src/scoring_model_v2.py` | Financials pillar — sector-aware bands, winsorized ROE + ROIC cross-check, interest coverage / CET1 |
 | `src/financials_calculator.py` | Financials Agent stage 2 (v0.1) — point-in-time validation, fixed ratio definitions, peer-derived p10/p90 bands, v2 scoring |
+| `src/run_apple_2021q1.py` | First real-data run: Apple at T0 = 2021-03-31 from 10-K/10-Q filings (output in `results/`) |
+| `tests/test_financials_calculator.py` | 11 acceptance tests for the calculator |
 | `src/management_rubric_v2.py` | Management pillar — 5-factor rubric with horizon-dependent weights and test suite |
 | `docs/MODEL_STATE.md` | Overall architecture, pillar formulas, validation results |
+| `docs/intake_agent_spec.md` | Intake agent v0.2 — brief schema, clarifying questions, point-in-time rules, feasibility checks |
 | `docs/financials_agent_spec.md` | Financials Agent v0.3 — 3-stage architecture, raw items, fixed ratio definitions, output contract, Apple 2021-Q1 real-data test |
 | `docs/geopolitical_pillar.md` | Geopolitical pillar — Tailwind/Threat per area, horizon weights, optional threat gate, 7-company stress test |
 
-Run the models with `python3 src/scoring_model_v2.py` and `python3 src/management_rubric_v2.py` (no dependencies).
+Run the models with `python3 src/scoring_model_v2.py` and `python3 src/management_rubric_v2.py`; run the tests with `PYTHONPATH=src python3 tests/test_financials_calculator.py` (no dependencies).
 
 ## License
 
