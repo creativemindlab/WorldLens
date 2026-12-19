@@ -1,7 +1,7 @@
 # Company performance forecasting model — session state
 
-**Last updated:** 2026-10-09
-**Status:** All four pillars (Financials, Management, Risk & Opportunity, Geopolitical) built, stress-tested, and validated. Top-level weight calibration methodology decided (constrained OLS regression on realized TSR, per horizon). Data-collection agent architecture confirmed (4 specialized pillar agents + shared intake agent + orchestrator + TSR module + weight-optimization module). Next: design each component's internals.
+**Last updated:** 2026-12-19
+**Status:** All four pillars (Financials, Management, Risk & Opportunity, Geopolitical) built, stress-tested, and validated. Top-level weight calibration methodology decided (constrained OLS regression on realized TSR, per horizon). Data-collection agent architecture confirmed (4 specialized pillar agents + shared intake agent + orchestrator + TSR module + weight-optimization module). Risk & Opportunity weights and risk gate confirmed 2026-12-19. Implementation reality: executable code exists only for the Financials pillar (v2 scoring + calculator, 11 tests, one real-data case: Apple 2021-03-31); the other pillars and all agents are specifications only. Next: design each component's internals and decide the calibration sample size.
 
 ## Overall architecture
 
@@ -134,6 +134,8 @@ Two independent scores (Risk Score, Opportunity Score), each built from 5 factor
 
 Optional risk gate (`enable_risk_gate`, default off): caps score at 45 when any single risk factor = 5 (severe), caps at 65 when max risk factor = 4 (elevated), no cap when all factors ≤3.
 
+Horizon weights confirmed (2026-12-19): 0.75/0.25, 0.65/0.35, 0.60/0.40, 0.45/0.55, 0.30/0.70 (risk/opportunity). Gate kept as is (cap on the maximum risk factor only; known limit: does not distinguish one factor at 4 from several, and creates ties at 65). Stress test with gate on: binding in 4 of 14 cells (TSMC at 1yr and 5yr+, Tesla and Novo Nordisk at 5yr+); TSMC at 5yr+ falls from first (78.8) to 65.0, tied with Tesla and below Apple (70.0). Qualitative ratings date from August 2026 and have not been re-researched.
+
 Validated via stress test on 7 companies. TSMC was the key evidence case: geopolitical concentration risk was diluted by moderate averages elsewhere, letting AI chip demand opportunity dominate misleadingly — this is what motivated building the gate mechanism.
 
 Full detail: `risk_opportunity_pillar.md`
@@ -226,7 +228,7 @@ Full detail and rationale per company: `geopolitical_pillar.md`
 
    **Intake agent — design closed (2026-10-09), see `intake_agent_spec.md` v0.2:** emits a structured brief (company, T0, horizons, sector band + peers at T0, pinned rubric versions, leakage/sparsity flags) with an 8-rule point-in-time discipline shared by all pillar agents (publication date not period date, as-originally-reported data, null instead of hindsight estimates). Decisions: T0 at quarter-ends; "5yr+" fixed at exactly 5 years; TSR in local currency; sealed post-T0 blocklist deferred past v1; overlapping return windows handled in the regression module. Date validator + hindsight-language scan sit with the orchestrator.
 
-   **Financials agent — design closed (2026-10-09), see `financials_agent_spec.md` v0.2:** 3 stages (LLM extractor of raw line items with source + publication date; deterministic calculator `financials_calculator.py` with fixed ratio definitions and unchanged v2 scoring; LLM rationale constrained to the data). Decisions: TTM with fiscal-year fallback; sector bands = p10/p90 of >=5 peers at T0 (null otherwise); insurers/REITs/asset managers excluded from first sample; min 3 sub-scores. Calculator passes 9 acceptance tests (reproduces v2: Apple 73.2, KO 61.3, JPM 75.8). Known caveat: v2 validation used vendor-quoted ratios, so re-baseline from raw filings is pending; stage 1 (extractor) untested on real data.
+   **Financials agent — design closed (2026-10-09), see `financials_agent_spec.md` v0.3:** 3 stages (LLM extractor of raw line items with source + publication date; deterministic calculator `financials_calculator.py` with fixed ratio definitions and unchanged v2 scoring; LLM rationale constrained to the data). Decisions: TTM with fiscal-year fallback; sector bands = p10/p90 of >=5 peers at T0 (null otherwise); insurers/REITs/asset managers excluded from first sample; min 3 sub-scores. Calculator passes 9 acceptance tests (reproduces v2: Apple 73.2, KO 61.3, JPM 75.8). Known caveat: v2 validation used vendor-quoted ratios, so re-baseline from raw filings is pending; stage 1 (extractor) untested on real data.
 
    **Financials agent — first real-data test (2026-10-09):** Apple at T0 = 2021-03-31, from 10-K FY2020 + 10-Q Q1 FY2021 + 10-Q Q1 FY2020 (all filed <= T0). Score 72.3 vs 73.2 with vendor ratios (v2): small shift. Findings: "cash" in ROIC must be cash & equivalents only (including marketable securities makes invested capital negative -> ROIC undefined, score 74.8); flag `roe_saturated_no_roic` added; opening-balance items exempt from staleness check; extraction needs 4 documents; data at quarter-end T0 are ~3 months old. Test was manual (not an automated extractor) and on an easy case. Pending Simone's confirmation: cash definition.
 
@@ -242,7 +244,7 @@ Full detail and rationale per company: `geopolitical_pillar.md`
 - `management_rubric_v1.py` — initial 5-factor management rubric (superseded)
 - `management_rubric_v2.py` — management rubric + horizon-based weights + full 8-company test suite (current version)
 - `risk_opportunity_pillar.md` — Risk & Opportunity Balance pillar, full design + 7-company stress test
-- `financials_agent_spec.md` — Financials Agent spec v0.2 (3 stages, ratio definitions, output contract)
+- `financials_agent_spec.md` — Financials Agent spec v0.3 (3 stages, ratio definitions, output contract)
 - `financials_calculator.py` + `test_financials_calculator.py` — deterministic calculator stage and 11 acceptance tests
 - `run_apple_2021q1.py` + `apple_2021-03-31_financials.json` — first real-data run (Apple, T0 2021-03-31)
 - `output_report_spec.md` — final output spec v0.1 (synthesis + storytelling, new components, anti-bias rules, product-company scope)

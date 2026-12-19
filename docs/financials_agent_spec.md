@@ -77,7 +77,7 @@ Le bande di v2 coprono solo 3 settori e sono segnaposto. Per un campione ampio s
 
 ## 8. Limiti da dichiarare
 
-- **I punteggi validati di v2 usavano rapporti quotati da provider** (es. ROE 151.9% e ROIC 51.0% di Apple). Calcolati dalle voci grezze con le definizioni fisse, i risultati possono spostarsi di qualche punto. Il test 1 verifica la logica di scoring, non i dati. Da fare: rifare Apple, Coca-Cola e JPMorgan dalle voci grezze di bilancio e confrontare con 73.2 / 61.3 / 75.8.
+- **I punteggi validati di v2 usavano rapporti quotati da provider** (es. ROE 151.9% e ROIC 51.0% di Apple). Calcolati dalle voci grezze con le definizioni fisse, i risultati possono spostarsi di qualche punto. Il test 1 verifica la logica di scoring, non i dati. Da fare: rifare Apple e Coca-Cola dalle voci grezze di bilancio e confrontare con 73.2 / 61.3 (JPMorgan è fuori perimetro dal 2026-10-09 e non viene ricalcolato).
 - **Nessun test su dati reali dello stadio 1.** L'estrattore non esiste ancora; qui è validato solo lo stadio 2.
 - **Scope (rivisto 2026-10-09):** le banche restano fuori (il ramo `bank` è inattivo); entrano software B2C e software professionale per aziende di prodotto. **v2 non è validato sul software**: patrimonio netto negativo, ricavi differiti, compensi in azioni, ammortamenti da acquisizioni e crescita per acquisizioni possono distorcere i rapporti. Stress test su 2-3 aziende software richiesto prima dell'inclusione nel campione.
 - **Settori non supportati in v1**: assicurazioni, REIT, asset manager (nessuna metrica di leva adeguata nel modello).
@@ -90,7 +90,7 @@ Le bande di v2 coprono solo 3 settori e sono segnaposto. Per un campione ampio s
 3. Esclusi dal primo campione: assicurazioni, REIT, asset manager.
 4. Soglia minima: 3 sotto-punteggi.
 
-Prossimo passo: prova dello stadio 1 (estrattore) su un'azienda reale a una data storica, e ricalcolo di Apple, Coca-Cola e JPMorgan dalle voci grezze per confrontarli con 73.2 / 61.3 / 75.8.
+Prossimo passo: prova dello stadio 1 (estrattore) su un'azienda reale a una data storica, e ricalcolo di Coca-Cola dalle voci grezze per confrontarla con 61.3 (Apple è già stata ricalcolata: 72.3 contro 73.2; JPMorgan è fuori perimetro).
 
 ## 10. Prova su dati reali — Apple, T0 = 31 marzo 2021 (2026-10-09)
 
