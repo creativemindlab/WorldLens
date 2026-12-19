@@ -1,5 +1,18 @@
 # WorldLens
 
+Company performance forecasting: a composite 0–100 score per company and per forecast horizon (3 months → 5+ years), built from four pillars — Financials, Management, Risk & Opportunity, Geopolitical.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/scoring_model_v2.py` | Financials pillar — sector-aware bands, winsorized ROE + ROIC cross-check, interest coverage / CET1 |
+| `src/management_rubric_v2.py` | Management pillar — 5-factor rubric with horizon-dependent weights and test suite |
+| `docs/MODEL_STATE.md` | Overall architecture, pillar formulas, validation results |
+| `docs/geopolitical_pillar.md` | Geopolitical pillar — Tailwind/Threat per area, horizon weights, optional threat gate, 7-company stress test |
+
+Run the models with `python3 src/scoring_model_v2.py` and `python3 src/management_rubric_v2.py` (no dependencies).
+
 ## License
 
 This project is dual-licensed under the **GNU Affero General Public License v3.0 (AGPLv3)** and a **Commercial License**.
