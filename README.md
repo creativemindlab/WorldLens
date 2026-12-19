@@ -15,6 +15,8 @@ Company performance forecasting: a composite 0–100 score per company and per f
 | `docs/intake_agent_spec.md` | Intake agent v0.2 — brief schema, clarifying questions, point-in-time rules, feasibility checks |
 | `docs/financials_agent_spec.md` | Financials Agent v0.3 — 3-stage architecture, raw items, fixed ratio definitions, output contract, Apple 2021-Q1 real-data test |
 | `docs/geopolitical_pillar.md` | Geopolitical pillar — Tailwind/Threat per area, horizon weights, optional threat gate, 7-company stress test |
+| `docs/risk_opportunity_pillar.md` | Risk & Opportunity pillar — Risk/Opportunity indices, horizon weights, risk gate, 7-company stress test with and without gate |
+| `docs/output_report_spec.md` | Final output spec v0.1 — relative forecast plus company narrative, new components, anti-bias rules, scope |
 
 Run the models with `python3 src/scoring_model_v2.py` and `python3 src/management_rubric_v2.py`; run the tests with `PYTHONPATH=src python3 tests/test_financials_calculator.py` (no dependencies).
 

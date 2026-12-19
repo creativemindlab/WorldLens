@@ -5,10 +5,27 @@
 Doppio score (come Risk & Opportunity): **Tailwind** (investimenti pubblici/allineamento a blocchi) vs **Threat** (conflitti/sanzioni/instabilità), calcolati per area geografica e aggregati per esposizione reale dell'azienda.
 
 ### Aree macro utilizzate
-Nord America, Europa (UE+UK), Cina, Asia-Pacifico ex-Cina, Medio Oriente, America Latina, Africa/resto del mondo (aggregabili a seconda dei dati disponibili per azienda, es. EMEAI, MEIA).
+Nord America, Europa (UE+UK), **Russia** (area a sé stante, sempre tracciata separatamente — vedi nota sotto), Cina, Asia-Pacifico ex-Cina, Medio Oriente, America Latina, Africa/resto del mondo (aggregabili a seconda dei dati disponibili per azienda, es. EMEAI, MEIA — con Russia comunque scorporata anche quando il dato aziendale disponibile la aggrega in un blocco più ampio, se ricostruibile da fonti secondarie).
 
-### Base di esposizione — NOTA METODOLOGICA IMPORTANTE
-Per aziende "normali" ho usato il **mix di ricavi per area**. Per aziende dove il rischio geopolitico dipende dalla **produzione/supply chain** più che dai clienti (es. semiconduttori), ho pesato per **localizzazione produttiva/dipendenza strategica** invece che per ricavi — perché il rischio vero (blocco/distruzione di un impianto) non è dove vendi ma dove produci. Questa è una scelta di design che vale la pena confermare esplicitamente: per TSMC e Axelera AI ho usato produzione/dipendenza, per le altre 5 ho usato ricavi.
+**Nota su Russia (confermato da Simone, 2026-08-12):** area macro permanente nello schema, non aggiunta solo caso per caso. Motivazione: la stessa logica del criterio di dilution vista altrove nel modello — un'esposizione russa materiale (sanzioni, asset congelati, uscita forzata dal mercato) rischia di sparire se aggregata dentro "Europa" o "resto del mondo", proprio il tipo di rischio concentrato che questo pillar è nato per isolare. Se un'azienda non ha esposizione russa disclosed, l'area resta a peso ~0 e non influenza lo score — il costo di tracciarla sempre è marginale, il beneficio (non perdere un segnale concentrato) no.
+
+Nessuna delle 7 aziende testate ha esposizione russa materiale disclosed, quindi i risultati dello stress test esistente non cambiano con questa modifica. La colonna Russia è ora parte fissa dello schema dati per ricerche future.
+
+### Base di esposizione — CRITERIO CONFERMATO (Simone, 2026-08-12)
+Criterio misto, ma codificato con soglia esplicita anziché a discrezione caso per caso:
+
+```
+SE esiste un singolo asset/input critico (impianto produttivo, fonderia, miniera,
+fornitore unico) concentrato per >50% in un'unica area geografica, E quell'asset
+non è rapidamente rilocabile/sostituibile
+    → usa PRODUZIONE/DIPENDENZA STRATEGICA come base di esposizione
+ALTRIMENTI
+    → usa MIX DI RICAVI PER AREA come base di esposizione
+```
+
+Rationale: il rischio geopolitico reale non è simmetrico rispetto a vendite vs. produzione. Un blocco/sanzione/disastro su un impianto concentrato è un evento binario (produzione azzerata), mentre un calo di ricavi in un'area è graduale e assorbibile. Pesare per ricavi in un caso come TSMC diluirebbe esattamente il rischio che il pillar deve isolare (vedi il pillar Risk & Opportunity, dove questo è successo). Pesare per produzione in un'azienda di servizi (es. Bending Spoons) non avrebbe invece alcun dato sensato su cui basarsi.
+
+Applicazione ai 7 casi testati: TSMC e Axelera AI soddisfano la soglia (>50% produzione/dipendenza concentrata in Taiwan) → base produzione. Le altre 5 non hanno un singolo asset concentrato >50% → base ricavi. Nessuna modifica ai risultati esistenti; la soglia rende esplicito un criterio che era già stato applicato correttamente nella pratica.
 
 ### Rating per area (1-5)
 - **Tailwind**: investimenti pubblici/politica industriale a supporto del settore in quell'area, allineamento a blocchi/alleanze favorevoli
@@ -72,7 +89,9 @@ Tiene conto sia del punteggio che del peso dell'area:
 
 ---
 
-## Stato: pillar completato, in attesa di conferma da Simone su:
-- [ ] Base di esposizione mista (produzione per semiconduttori, ricavi per il resto) — confermare che questa distinzione sia corretta o se preferisce un criterio uniforme
-- [ ] Soglie del gate (40/60/65) — confermare o modificare
-- [ ] Eventuali aree macro aggiuntive da tracciare esplicitamente (es. Russia come area a sé vs "Europa/RoW")
+## Stato: PILLAR VALIDATO — tutti i punti aperti chiusi (Simone, 2026-08-12)
+- [x] Base di esposizione mista — confermata, ora codificata con soglia esplicita (asset critico >50% concentrato in un'area = base produzione; altrimenti ricavi)
+- [x] Soglie del gate (40/60/65) — confermate senza modifiche
+- [x] Russia — aggiunta come area macro permanente, sempre tracciata separatamente (non aggregata in Europa/RoW)
+
+Il pillar Geopolitical Score è ora completo e validato, allo stesso livello di Financials, Management, e Risk & Opportunity Balance.
